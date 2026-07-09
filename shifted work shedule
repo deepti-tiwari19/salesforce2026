@@ -1,0 +1,54 @@
+import java.time.DayOfWeek;
+import java.time.LocalDate;
+
+public class WeeklySchedule {
+
+    public static void main(String[] args) {
+
+        int year = 2026;
+
+        LocalDate date = LocalDate.of(year, 1, 1);
+        LocalDate endDate = LocalDate.of(year, 12, 31);
+
+        System.out.println("Modified Work Schedule for " + year);
+        System.out.println("---------------------------------------------------------------");
+
+        while (!date.isAfter(endDate)) {
+
+            DayOfWeek day = date.getDayOfWeek();
+
+            switch (day) {
+
+                case WEDNESDAY:
+                    System.out.println(date + "  WEDNESDAY  --> SUNDAY (HOLIDAY)");
+                    break;
+
+                case THURSDAY:
+                    System.out.println(date + "  THURSDAY   --> MONDAY WORK");
+                    break;
+
+                case FRIDAY:
+                    System.out.println(date + "  FRIDAY     --> TUESDAY WORK");
+                    break;
+
+                case SATURDAY:
+                    System.out.println(date + "  SATURDAY   --> WEDNESDAY WORK");
+                    break;
+
+                case SUNDAY:
+                    System.out.println(date + "  SUNDAY     --> THURSDAY WORK");
+                    break;
+
+                case MONDAY:
+                    System.out.println(date + "  MONDAY     --> FRIDAY WORK");
+                    break;
+
+                case TUESDAY:
+                    System.out.println(date + "  TUESDAY    --> SATURDAY WORK");
+                    break;
+            }
+
+            date = date.plusDays(1);
+        }
+    }
+}
